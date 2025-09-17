@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Alcanzame si Puedes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Alcanzame si Puedes</h2>
+
+  <!-- MENÚ INICIAL -->
+  <div id="menu">
+    <h3>Selecciona un modo de juego</h3>
+    <div>
+      <button class="modo-btn" onclick="configurarJuego(2,0)">2 Jugadores</button>
+      <button class="modo-btn" onclick="configurarJuego(3,0)">3 Jugadores</button>
+      <button class="modo-btn" onclick="configurarJuego(1,1)">Jugador + Bot</button>
+      <button class="modo-btn" onclick="configurarJuego(2,1)">2 Jugadores + 1 Bot</button>
+      <button class="modo-btn" onclick="configurarJuego(1,2)">1 Jugador + 2 Bots</button>
+    </div>
+
+    <h3>Historial de partidas</h3>
+    <table id="tabla-historial" border="1" style="width:100%; text-align:center;">
+      <thead>
+        <tr>
+          <th>Ganador</th>
+          <th>Turnos</th>
+          <th>Objetivo</th>
+          <th>Número alcanzado</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Canvas del tablero -->
+  <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+  <!-- Botón de reinicio -->
+  <button id="btn-reiniciar" style="display:none; margin-top:10px;">Reiniciar</button>
+
+  <!-- Panel lateral -->
+  <div id="panel">
+    <div class="estado">
+      <div class="titulo">Suma Actual</div>
+      <div id="suma">0</div>
+    </div>
+    <div class="estado">
+      <div class="titulo">Objetivo</div>
+      <div id="objetivo">-</div>
+    </div>
+    <div class="estado">
+      <div class="titulo">Turno</div>
+      <div id="turno">-</div>
+    </div>
+  </div>
+
+  <!-- Indicador de selección de cartas -->
+  <div id="indicacion">Selecciona tu carta…</div>
+
+  <!-- Zona de cartas -->
+  <div id="cartas"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
